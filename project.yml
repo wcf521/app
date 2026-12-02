@@ -1,0 +1,36 @@
+name: ESLTool
+options:
+  bundleIdPrefix: com.esltool
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  ESLTool:
+    type: application
+    platform: iOS
+    sources:
+      - App.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.esltool.pricetag
+        PRODUCT_NAME: ESLTool
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 价签工具
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: 连接价签屏进行参数配置与固件升级
+        INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription: 连接价签屏进行参数配置与固件升级
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        ENABLE_BITCODE: NO
+
+schemes:
+  ESLTool:
+    build:
+      targets:
+        ESLTool: all
+    run:
+      config: Debug
+    archive:
+      config: Release
