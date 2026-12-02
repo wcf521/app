@@ -1,0 +1,32 @@
+name: build-ipa
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 xcodegen
+        run: brew install xcodegen
+
+      - name: 编译（不签名，TrollStore 可装）
+        run: |
+          xcodegen generate
+          xcodebuild -project ESLTool.xcodeproj -scheme ESLTool \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+
+      - name: 打包 ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ESLTool.app Payload/
+          zip -qr ESLTool.ipa Payload
+          ls -lh ESLTool.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESLTool-ipa
+          path: ESLTool.ipa
